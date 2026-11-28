@@ -189,7 +189,7 @@
             MaximizeBox = false;
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Form1";
+            Text = "Резервне копіювання";
             grpType.ResumeLayout(false);
             grpType.PerformLayout();
             grpParams.ResumeLayout(false);

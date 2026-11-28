@@ -5,6 +5,7 @@ namespace Template
         public Form1()
         {
             InitializeComponent();
+            UiTheme.Theme.Apply(this);
             UpdateLabels();
         }
 
