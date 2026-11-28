@@ -16,7 +16,7 @@ namespace Template
         protected override void Connect()
         {
             Log($"Connecting to database server...");
-            Log($"Connection: {_connectionString}");
+            Log($"Connection: {MaskSecrets(_connectionString)}");
             Log($"Database: {_databaseName}");
         }
 
@@ -46,5 +46,10 @@ namespace Template
         {
             Log($"Database backup notification sent. Backup stored at '{_outputPath}'.");
         }
+
+        /// <summary>Приховує значення Password/Pwd у рядку підключення перед записом у журнал.</summary>
+        private static string MaskSecrets(string connectionString) =>
+            System.Text.RegularExpressions.Regex.Replace(
+                connectionString, @"(?i)\b(password|pwd)\s*=\s*[^;]*", "$1=****");
     }
 }

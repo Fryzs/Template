@@ -1,4 +1,4 @@
-namespace Template
+﻿namespace Template
 {
     partial class Form1
     {
@@ -175,7 +175,6 @@ namespace Template
             txtLog.Size = new Size(843, 258);
             txtLog.TabIndex = 0;
             txtLog.Text = "";
-            txtLog.TextChanged += txtLog_TextChanged;
             // 
             // Form1
             // 

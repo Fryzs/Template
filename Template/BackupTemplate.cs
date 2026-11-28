@@ -8,8 +8,10 @@ namespace Template
         {
             BackupLog = string.Empty;
             Log("=== Backup Started ===");
-            Connect();
+            // Спочатку перевірка параметрів, потім підключення: раніше журнал
+            // встигав показати "Authenticating with API key" для порожнього ключа.
             Validate();
+            Connect();
             PerformBackup();
             Compress();
             Notify();

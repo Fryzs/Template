@@ -5,7 +5,7 @@
 ## Як працює
 
 Абстрактний клас `BackupTemplate` задає фіксований порядок кроків:
-`Connect → Validate → PerformBackup → Compress → Notify`.
+`Validate → Connect → PerformBackup → Compress → Notify`.
 
 Підкласи по-своєму реалізують ці кроки:
 

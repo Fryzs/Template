@@ -8,48 +8,42 @@ namespace Template
             UpdateLabels();
         }
 
+        private BackupTemplate CreateBackup()
+        {
+            if (rbFile.Checked)
+                return new FileBackup(txtParam1.Text, txtParam2.Text);
+            if (rbDatabase.Checked)
+                return new DatabaseBackup(txtParam1.Text, txtParam2.Text, txtParam3.Text);
+            return new CloudBackup(txtParam1.Text, txtParam2.Text, txtParam3.Text);
+        }
+
         private void btnRunBackup_Click(object sender, EventArgs e)
         {
-            txtLog.Clear();
-
+            var backup = CreateBackup();
             try
             {
-                BackupTemplate backup;
-
-                if (rbFile.Checked)
-                {
-                    backup = new FileBackup(txtParam1.Text, txtParam2.Text);
-                }
-                else if (rbDatabase.Checked)
-                {
-                    backup = new DatabaseBackup(txtParam1.Text, txtParam2.Text, txtParam3.Text);
-                }
-                else
-                {
-                    backup = new CloudBackup(txtParam1.Text, txtParam2.Text, txtParam3.Text);
-                }
-
                 backup.RunBackup();
                 txtLog.Text = backup.BackupLog;
             }
-            catch (Exception ex)
+            catch (InvalidOperationException ex)
             {
-                txtLog.Text = $"Error: {ex.Message}";
+                // Показуємо, на якому кроці зупинилось копіювання, а не лише помилку.
+                txtLog.Text = backup.BackupLog + $"Error: {ex.Message}";
             }
         }
 
         private void rbFile_CheckedChanged(object sender, EventArgs e)
         {
-            UpdateLabels();
+            if (rbFile.Checked) UpdateLabels();
         }
         private void rbDatabase_CheckedChanged(object sender, EventArgs e)
-        { 
-            UpdateLabels(); 
+        {
+            if (rbDatabase.Checked) UpdateLabels();
         }
           
         private void rbCloud_CheckedChanged(object sender, EventArgs e)
         {
-            UpdateLabels();
+            if (rbCloud.Checked) UpdateLabels();
         }
 
         private void UpdateLabels()
@@ -88,9 +82,5 @@ namespace Template
             }
         }
 
-        private void txtLog_TextChanged(object sender, EventArgs e)
-        {
-
-        }
     }
 }
